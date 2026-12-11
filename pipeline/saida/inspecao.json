@@ -1,0 +1,321 @@
+{
+  "geradoEm": "2026-12-05",
+  "grade": {
+    "largura": 909,
+    "altura": 648,
+    "origem_x": -50.305745742,
+    "origem_y": -21.527227469,
+    "pixel": 0.000269494585236,
+    "epsg": 4326
+  },
+  "extensao_4326": [
+    -50.305745742,
+    -21.701859960232927,
+    -50.06077516402048,
+    -21.527227469
+  ],
+  "celula_geodesica": {
+    "primeira_linha_m2": 833.1147835552692,
+    "centro_m2": 832.6246226578951,
+    "ultima_linha_m2": 832.134073600173,
+    "variacao_pct": 0.11785480083195132
+  },
+  "rasters": {
+    "uso_1974": {
+      "nome": "uso_1974",
+      "caminho": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/OBJETIVOA/classification/resultados/uso/uso_1974.tif",
+      "mtime": "24/11/2026",
+      "bytes": 28497,
+      "grade": {
+        "largura": 909,
+        "altura": 648,
+        "origem_x": -50.30574574222162,
+        "origem_y": -21.527227468640216,
+        "pixel": 0.00026949458523585647,
+        "epsg": 4326
+      },
+      "nodata": 255,
+      "contagem": {
+        "0": 1411,
+        "1": 104631,
+        "2": 37775,
+        "3": 221503,
+        "4": 16832,
+        "255": 206880
+      },
+      "validos": 382152
+    },
+    "uso_2025": {
+      "nome": "uso_2025",
+      "caminho": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/OBJETIVOA/classification/resultados/uso/uso_2025.tif",
+      "mtime": "24/11/2026",
+      "bytes": 50861,
+      "grade": {
+        "largura": 909,
+        "altura": 648,
+        "origem_x": -50.30574574222162,
+        "origem_y": -21.527227468640216,
+        "pixel": 0.00026949458523585647,
+        "epsg": 4326
+      },
+      "nodata": 255,
+      "contagem": {
+        "3": 56486,
+        "4": 28511,
+        "5": 293901,
+        "255": 210134
+      },
+      "validos": 378898
+    },
+    "transicao_1974_2025": {
+      "nome": "transicao_1974_2025",
+      "caminho": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/OBJETIVOA/classification/resultados/transicoes/transicao_uso_1974_2025.tif",
+      "mtime": "24/11/2026",
+      "bytes": 64805,
+      "grade": {
+        "largura": 909,
+        "altura": 648,
+        "origem_x": -50.30574574222162,
+        "origem_y": -21.527227468640216,
+        "pixel": 0.00026949458523585647,
+        "epsg": 4326
+      },
+      "nodata": 0,
+      "contagem": {
+        "0": 212534,
+        "13": 11583,
+        "14": 3557,
+        "15": 88970,
+        "23": 3882,
+        "24": 1515,
+        "25": 32157,
+        "33": 39933,
+        "34": 15533,
+        "35": 162715,
+        "43": 919,
+        "44": 6906,
+        "45": 8828
+      },
+      "validos": 376498
+    },
+    "transicao_harm_1974_2025": {
+      "nome": "transicao_harm_1974_2025",
+      "caminho": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/OBJETIVOA/classification/resultados/transicoes/transicao_harm_1974_2025.tif",
+      "mtime": "07/09/2026",
+      "bytes": 67201,
+      "grade": {
+        "largura": 909,
+        "altura": 648,
+        "origem_x": -50.30574574222162,
+        "origem_y": -21.527227468640216,
+        "pixel": 0.00026949458523585647,
+        "epsg": 4326
+      },
+      "nodata": 0,
+      "contagem": {
+        "0": 212534,
+        "13": 33324,
+        "14": 5193,
+        "15": 65593,
+        "23": 11903,
+        "24": 2179,
+        "25": 23472,
+        "33": 76905,
+        "34": 19193,
+        "35": 122083,
+        "43": 3016,
+        "44": 7210,
+        "45": 6427
+      },
+      "validos": 376498
+    }
+  },
+  "legendas_candidatas": [
+    {
+      "csv": "legenda_transicoes.csv",
+      "codigos": "11..66 (36 linhas)",
+      "cobre": true,
+      "faltando": [],
+      "colunas": [
+        "classe_origem",
+        "classe_destino"
+      ]
+    },
+    {
+      "csv": "legenda_transicoes_uso.csv",
+      "codigos": "22..55 (16 linhas)",
+      "cobre": false,
+      "faltando": [
+        13,
+        14,
+        15
+      ],
+      "colunas": [
+        "uso_origem",
+        "uso_destino"
+      ]
+    },
+    {
+      "csv": "legenda_transicoes_harmonizadas.csv",
+      "codigos": "11..55 (25 linhas)",
+      "cobre": true,
+      "faltando": [],
+      "colunas": [
+        "classe_origem",
+        "classe_destino"
+      ]
+    },
+    {
+      "csv": "legenda_transicoes_uso_1974.csv",
+      "codigos": "0..55 (26 linhas)",
+      "cobre": true,
+      "faltando": [],
+      "colunas": [
+        "uso_origem",
+        "uso_destino"
+      ]
+    }
+  ],
+  "legenda_escolhida": "legenda_transicoes_uso_1974.csv",
+  "coerencia_transicao": [
+    {
+      "nome": "transicao_1974_2025",
+      "arquivo": "transicao_uso_1974_2025.tif",
+      "px_divergentes": 0,
+      "px_validos_tabulacao": 376498,
+      "fracao": 0.0,
+      "por_codigo": [
+        {
+          "cod": 13,
+          "px_tabulacao": 11583,
+          "px_raster": 11583
+        },
+        {
+          "cod": 14,
+          "px_tabulacao": 3557,
+          "px_raster": 3557
+        },
+        {
+          "cod": 15,
+          "px_tabulacao": 88970,
+          "px_raster": 88970
+        },
+        {
+          "cod": 23,
+          "px_tabulacao": 3882,
+          "px_raster": 3882
+        },
+        {
+          "cod": 24,
+          "px_tabulacao": 1515,
+          "px_raster": 1515
+        },
+        {
+          "cod": 25,
+          "px_tabulacao": 32157,
+          "px_raster": 32157
+        },
+        {
+          "cod": 33,
+          "px_tabulacao": 39933,
+          "px_raster": 39933
+        },
+        {
+          "cod": 34,
+          "px_tabulacao": 15533,
+          "px_raster": 15533
+        },
+        {
+          "cod": 35,
+          "px_tabulacao": 162715,
+          "px_raster": 162715
+        },
+        {
+          "cod": 43,
+          "px_tabulacao": 919,
+          "px_raster": 919
+        },
+        {
+          "cod": 44,
+          "px_tabulacao": 6906,
+          "px_raster": 6906
+        },
+        {
+          "cod": 45,
+          "px_tabulacao": 8828,
+          "px_raster": 8828
+        }
+      ]
+    },
+    {
+      "nome": "transicao_harm_1974_2025",
+      "arquivo": "transicao_harm_1974_2025.tif",
+      "px_divergentes": 83125,
+      "px_validos_tabulacao": 376498,
+      "fracao": 0.2207847053636407,
+      "por_codigo": [
+        {
+          "cod": 13,
+          "px_tabulacao": 11583,
+          "px_raster": 33324
+        },
+        {
+          "cod": 14,
+          "px_tabulacao": 3557,
+          "px_raster": 5193
+        },
+        {
+          "cod": 15,
+          "px_tabulacao": 88970,
+          "px_raster": 65593
+        },
+        {
+          "cod": 23,
+          "px_tabulacao": 3882,
+          "px_raster": 11903
+        },
+        {
+          "cod": 24,
+          "px_tabulacao": 1515,
+          "px_raster": 2179
+        },
+        {
+          "cod": 25,
+          "px_tabulacao": 32157,
+          "px_raster": 23472
+        },
+        {
+          "cod": 33,
+          "px_tabulacao": 39933,
+          "px_raster": 76905
+        },
+        {
+          "cod": 34,
+          "px_tabulacao": 15533,
+          "px_raster": 19193
+        },
+        {
+          "cod": 35,
+          "px_tabulacao": 162715,
+          "px_raster": 122083
+        },
+        {
+          "cod": 43,
+          "px_tabulacao": 919,
+          "px_raster": 3016
+        },
+        {
+          "cod": 44,
+          "px_tabulacao": 6906,
+          "px_raster": 7210
+        },
+        {
+          "cod": 45,
+          "px_tabulacao": 8828,
+          "px_raster": 6427
+        }
+      ]
+    }
+  ],
+  "fonte_transicoes": "uso_1974_2025"
+}

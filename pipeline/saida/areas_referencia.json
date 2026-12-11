@@ -1,0 +1,616 @@
+{
+  "geradoEm": "2026-12-05",
+  "metodoArea": "contagem de pixels x área geodésica da célula (WGS84)",
+  "celula": {
+    "primeiraLinhaM2": 833.1148,
+    "centroM2": 832.6246,
+    "ultimaLinhaM2": 832.1341
+  },
+  "camadas": {
+    "uso_1974": {
+      "titulo": "Uso e ocupação — 1974",
+      "dominio": "uso",
+      "arquivo": "uso_1974.tif",
+      "nodata": 255,
+      "pegadaPx": 382152,
+      "totalHa": 31819.365,
+      "classes": [
+        {
+          "cod": 0,
+          "rotulo": "Mascarado (urbano, água, área úmida)",
+          "rotuloCanonico": "MASCARADO (urbano, água, área úmida e sem dado)",
+          "px": 1411,
+          "ha": 117.5,
+          "pct": 0.37
+        },
+        {
+          "cod": 1,
+          "rotulo": "Café",
+          "rotuloCanonico": "CAFÉ",
+          "px": 104631,
+          "ha": 8712.6119,
+          "pct": 27.38
+        },
+        {
+          "cod": 2,
+          "rotulo": "Cultivos temporários",
+          "rotuloCanonico": "CULTIVOS TEMPORÁRIOS",
+          "px": 37775,
+          "ha": 3145.8531,
+          "pct": 9.89
+        },
+        {
+          "cod": 3,
+          "rotulo": "Pastagem",
+          "rotuloCanonico": "PASTAGEM",
+          "px": 221503,
+          "ha": 18441.9099,
+          "pct": 57.96
+        },
+        {
+          "cod": 4,
+          "rotulo": "Vegetação",
+          "rotuloCanonico": "VEGETAÇÃO",
+          "px": 16832,
+          "ha": 1401.49,
+          "pct": 4.4
+        }
+      ]
+    },
+    "uso_2025": {
+      "titulo": "Uso e ocupação — 2025",
+      "dominio": "uso",
+      "arquivo": "uso_2025.tif",
+      "nodata": 255,
+      "pegadaPx": 378898,
+      "totalHa": 31548.4543,
+      "classes": [
+        {
+          "cod": 3,
+          "rotulo": "Pastagem",
+          "rotuloCanonico": "PASTAGEM",
+          "px": 56486,
+          "ha": 4702.9644,
+          "pct": 14.91
+        },
+        {
+          "cod": 4,
+          "rotulo": "Vegetação",
+          "rotuloCanonico": "VEGETAÇÃO",
+          "px": 28511,
+          "ha": 2373.7283,
+          "pct": 7.52
+        },
+        {
+          "cod": 5,
+          "rotulo": "Ciclo sucroalcooleiro",
+          "rotuloCanonico": "CICLO SUCROALCOOLEIRO",
+          "px": 293901,
+          "ha": 24471.7616,
+          "pct": 77.57
+        }
+      ]
+    },
+    "transicao_1974_2025": {
+      "titulo": "Transição compatibilizada — 1974 → 2025",
+      "dominio": "transicao",
+      "arquivo": "transicao_uso_1974_2025.tif",
+      "nodata": 0,
+      "pegadaPx": 376498,
+      "totalHa": 31348.628,
+      "classes": [
+        {
+          "cod": 13,
+          "rotulo": "Café → Pastagem",
+          "rotuloCanonico": "CAFÉ -> PASTAGEM",
+          "px": 11583,
+          "ha": 964.4529,
+          "pct": 3.08
+        },
+        {
+          "cod": 14,
+          "rotulo": "Café → Vegetação",
+          "rotuloCanonico": "CAFÉ -> VEGETAÇÃO",
+          "px": 3557,
+          "ha": 296.2061,
+          "pct": 0.94
+        },
+        {
+          "cod": 15,
+          "rotulo": "Café → Ciclo sucroalcooleiro",
+          "rotuloCanonico": "CAFÉ -> CICLO SUCROALCOOLEIRO",
+          "px": 88970,
+          "ha": 7408.5632,
+          "pct": 23.63
+        },
+        {
+          "cod": 23,
+          "rotulo": "Cultivos temporários → Pastagem",
+          "rotuloCanonico": "CULTIVOS TEMPORÁRIOS -> PASTAGEM",
+          "px": 3882,
+          "ha": 323.2899,
+          "pct": 1.03
+        },
+        {
+          "cod": 24,
+          "rotulo": "Cultivos temporários → Vegetação",
+          "rotuloCanonico": "CULTIVOS TEMPORÁRIOS -> VEGETAÇÃO",
+          "px": 1515,
+          "ha": 126.1692,
+          "pct": 0.4
+        },
+        {
+          "cod": 25,
+          "rotulo": "Cultivos temporários → Ciclo sucroalcooleiro",
+          "rotuloCanonico": "CULTIVOS TEMPORÁRIOS -> CICLO SUCROALCOOLEIRO",
+          "px": 32157,
+          "ha": 2677.9937,
+          "pct": 8.54
+        },
+        {
+          "cod": 33,
+          "rotulo": "Pastagem → Pastagem",
+          "rotuloCanonico": "PASTAGEM -> PASTAGEM",
+          "px": 39933,
+          "ha": 3324.6192,
+          "pct": 10.61
+        },
+        {
+          "cod": 34,
+          "rotulo": "Pastagem → Vegetação",
+          "rotuloCanonico": "PASTAGEM -> VEGETAÇÃO",
+          "px": 15533,
+          "ha": 1293.1632,
+          "pct": 4.13
+        },
+        {
+          "cod": 35,
+          "rotulo": "Pastagem → Ciclo sucroalcooleiro",
+          "rotuloCanonico": "PASTAGEM -> CICLO SUCROALCOOLEIRO",
+          "px": 162715,
+          "ha": 13547.5787,
+          "pct": 43.22
+        },
+        {
+          "cod": 43,
+          "rotulo": "Vegetação → Pastagem",
+          "rotuloCanonico": "VEGETAÇÃO -> PASTAGEM",
+          "px": 919,
+          "ha": 76.5281,
+          "pct": 0.24
+        },
+        {
+          "cod": 44,
+          "rotulo": "Vegetação → Vegetação",
+          "rotuloCanonico": "VEGETAÇÃO -> VEGETAÇÃO",
+          "px": 6906,
+          "ha": 574.9498,
+          "pct": 1.83
+        },
+        {
+          "cod": 45,
+          "rotulo": "Vegetação → Ciclo sucroalcooleiro",
+          "rotuloCanonico": "VEGETAÇÃO -> CICLO SUCROALCOOLEIRO",
+          "px": 8828,
+          "ha": 735.114,
+          "pct": 2.34
+        }
+      ]
+    }
+  },
+  "usoPegada1974": {
+    "3": {
+      "px": 56333,
+      "ha": 4690.2225
+    },
+    "4": {
+      "px": 27512,
+      "ha": 2290.5715
+    },
+    "5": {
+      "px": 292717,
+      "ha": 24373.1635
+    },
+    "_total": {
+      "px": 382152,
+      "ha": 31819.365
+    }
+  },
+  "conferencias": [
+    {
+      "raster": "uso_1974",
+      "pegada": "propria",
+      "csv": "area_uso_1974_1985_2025.csv",
+      "coluna": "1974",
+      "classes": [
+        {
+          "cod": 1,
+          "px": 104631,
+          "haRaster": 8712.6119,
+          "haCsv": 8712.6119,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 2,
+          "px": 37775,
+          "haRaster": 3145.8531,
+          "haCsv": 3145.8531,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 3,
+          "px": 221503,
+          "haRaster": 18441.9099,
+          "haCsv": 18441.9099,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 4,
+          "px": 16832,
+          "haRaster": 1401.49,
+          "haCsv": 1401.49,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        }
+      ],
+      "semanticaMascarado": "cod0"
+    },
+    {
+      "raster": "uso_2025",
+      "pegada": "propria",
+      "csv": "area_uso_por_ano.csv",
+      "coluna": "2025",
+      "classes": [
+        {
+          "cod": 3,
+          "px": 56486,
+          "haRaster": 4702.9644,
+          "haCsv": 4702.9644,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 4,
+          "px": 28511,
+          "haRaster": 2373.7283,
+          "haCsv": 2373.7283,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 5,
+          "px": 293901,
+          "haRaster": 24471.7616,
+          "haCsv": 24471.7616,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        }
+      ],
+      "semanticaMascarado": "nodata_total"
+    },
+    {
+      "raster": "uso_2025",
+      "pegada": "pegada_1974",
+      "csv": "area_uso_1974_1985_2025.csv",
+      "coluna": "2025",
+      "classes": [
+        {
+          "cod": 3,
+          "px": 56333,
+          "haRaster": 4690.2225,
+          "haCsv": 4690.2225,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 4,
+          "px": 27512,
+          "haRaster": 2290.5715,
+          "haCsv": 2290.5715,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 5,
+          "px": 292717,
+          "haRaster": 24373.1635,
+          "haCsv": 24373.1635,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        }
+      ],
+      "semanticaMascarado": "nodata_na_pegada_1974"
+    },
+    {
+      "raster": "transicao_1974_2025",
+      "pegada": "propria",
+      "csv": "transicoes_uso_1974_area.csv",
+      "coluna": "1974-2025",
+      "classes": [
+        {
+          "cod": 13,
+          "px": 11583,
+          "haRaster": 964.4529,
+          "haCsv": 964.4529,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 14,
+          "px": 3557,
+          "haRaster": 296.2061,
+          "haCsv": 296.2061,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 15,
+          "px": 88970,
+          "haRaster": 7408.5632,
+          "haCsv": 7408.5632,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 23,
+          "px": 3882,
+          "haRaster": 323.2899,
+          "haCsv": 323.2899,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 24,
+          "px": 1515,
+          "haRaster": 126.1692,
+          "haCsv": 126.1692,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 25,
+          "px": 32157,
+          "haRaster": 2677.9937,
+          "haCsv": 2677.9937,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 33,
+          "px": 39933,
+          "haRaster": 3324.6192,
+          "haCsv": 3324.6192,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 34,
+          "px": 15533,
+          "haRaster": 1293.1632,
+          "haCsv": 1293.1632,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 35,
+          "px": 162715,
+          "haRaster": 13547.5787,
+          "haCsv": 13547.5787,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 43,
+          "px": 919,
+          "haRaster": 76.5281,
+          "haCsv": 76.5281,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 44,
+          "px": 6906,
+          "haRaster": 574.9498,
+          "haCsv": 574.9498,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        },
+        {
+          "cod": 45,
+          "px": 8828,
+          "haRaster": 735.114,
+          "haCsv": 735.114,
+          "difHa": 0.0,
+          "difPct": 0.0,
+          "situacao": "ok"
+        }
+      ],
+      "semanticaMascarado": "cod0_transicao"
+    }
+  ],
+  "mascarado": [
+    {
+      "chave": "cod0",
+      "px": 1411,
+      "ha": 117.5,
+      "haCsv": 117.5,
+      "difHa": 0.0,
+      "esperadoDesign": 117.5,
+      "semantica": "código 0 do raster uso_1974 (classe mascarada, 1.411 px)",
+      "origem": "area_uso_1974_1985_2025.csv (1974)",
+      "situacao": "ok"
+    },
+    {
+      "chave": "nodata_total",
+      "px": 210134,
+      "ha": 17495.8262,
+      "haCsv": 17495.8262,
+      "difHa": 0.0,
+      "esperadoDesign": 17495.8262,
+      "semantica": "todo o NoData 255 de uso_2025 (210.134 px)",
+      "origem": "area_uso_por_ano.csv (2025)",
+      "situacao": "ok"
+    },
+    {
+      "chave": "nodata_na_pegada_1974",
+      "px": 5590,
+      "ha": 465.4074,
+      "haCsv": 465.4074,
+      "difHa": 0.0,
+      "esperadoDesign": 465.4074,
+      "semantica": "NoData 255 de uso_2025 dentro da pegada de 1974 (5.590 px)",
+      "origem": "area_uso_1974_1985_2025.csv (2025)",
+      "situacao": "ok"
+    },
+    {
+      "chave": "cod0_transicao",
+      "px": 5654,
+      "ha": 470.7369,
+      "haCsv": 470.7369,
+      "difHa": 0.0,
+      "esperadoDesign": 470.7369,
+      "semantica": "união de uso_1974 == 0 com uso_2025 == 255 dentro da pegada de 1974 (5.654 px); NÃO é o NoData 0 do raster de transições (212.534 px = 17.695,6525 ha)",
+      "origem": "transicoes_uso_1974_area.csv (1974-2025)",
+      "situacao": "ok"
+    },
+    {
+      "chave": "nodata_transicao",
+      "px": 212534,
+      "ha": 17695.6525,
+      "haCsv": null,
+      "difHa": null,
+      "esperadoDesign": null,
+      "semantica": "NoData 0 do raster de transições; grandeza não comparável à linha 0/SEM DADO do CSV (470,7369 ha)",
+      "origem": "raster",
+      "situacao": "informativo"
+    }
+  ],
+  "checagemCruzada": {
+    "epsg": 32722,
+    "camada": "uso_1974",
+    "haGeodesico": 31819.365,
+    "haProjetado": 31797.9747,
+    "difHa": -21.3902,
+    "difPct": -0.0672
+  },
+  "produtoAbandonado": {
+    "disponivel": true,
+    "arquivo": "transicao_harm_1974_2025.tif",
+    "mtime": "07/09/2026",
+    "csv": "transicoes_harmonizadas_area.csv",
+    "totalHa": 31348.628,
+    "totalHaCsv": 30776.3701,
+    "pxDestinoPastagem": 125148,
+    "classes": [
+      {
+        "cod": 13,
+        "px": 33324,
+        "ha": 2774.7773,
+        "haCsv": 2724.0298,
+        "difPct": 1.863
+      },
+      {
+        "cod": 14,
+        "px": 5193,
+        "ha": 432.4531,
+        "haCsv": 424.4955,
+        "difPct": 1.8746
+      },
+      {
+        "cod": 15,
+        "px": 65593,
+        "ha": 5461.9919,
+        "haCsv": 5361.8198,
+        "difPct": 1.8682
+      },
+      {
+        "cod": 23,
+        "px": 11903,
+        "ha": 991.2389,
+        "haCsv": 972.9962,
+        "difPct": 1.8749
+      },
+      {
+        "cod": 24,
+        "px": 2179,
+        "ha": 181.4695,
+        "haCsv": 178.1197,
+        "difPct": 1.8806
+      },
+      {
+        "cod": 25,
+        "px": 23472,
+        "ha": 1954.7444,
+        "haCsv": 1918.69,
+        "difPct": 1.8791
+      },
+      {
+        "cod": 33,
+        "px": 76905,
+        "ha": 6402.9458,
+        "haCsv": 6286.5055,
+        "difPct": 1.8522
+      },
+      {
+        "cod": 34,
+        "px": 19193,
+        "ha": 1597.8585,
+        "haCsv": 1568.9084,
+        "difPct": 1.8452
+      },
+      {
+        "cod": 35,
+        "px": 122083,
+        "ha": 10164.5568,
+        "haCsv": 9979.526,
+        "difPct": 1.8541
+      },
+      {
+        "cod": 43,
+        "px": 3016,
+        "ha": 251.1511,
+        "haCsv": 246.5392,
+        "difPct": 1.8707
+      },
+      {
+        "cod": 44,
+        "px": 7210,
+        "ha": 600.2626,
+        "haCsv": 589.3727,
+        "difPct": 1.8477
+      },
+      {
+        "cod": 45,
+        "px": 6427,
+        "ha": 535.1782,
+        "haCsv": 525.3673,
+        "difPct": 1.8674
+      }
+    ]
+  },
+  "avisos": []
+}

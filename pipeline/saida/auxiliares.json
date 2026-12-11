@@ -1,0 +1,88 @@
+{
+  "geradoEm": "2026-12-05",
+  "camadas": [
+    {
+      "camada": "drenagem",
+      "arquivo": "drenagem.js",
+      "bytes": 96850,
+      "fonte": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/dados/caracterizacao/geoft_bho_2017_trecho_drenagem.gpkg",
+      "layer": "geoft_bho_2017_trecho_drenagem",
+      "crsOrigem": 4674,
+      "mtimeFonte": "22/08/2026",
+      "feicoesLidas": 298,
+      "feicoes": 236,
+      "vertices": 3027,
+      "atributos": [
+        "nome",
+        "ordem"
+      ],
+      "km": 249.632,
+      "strahler": {
+        "1": 120,
+        "2": 56,
+        "3": 51,
+        "4": 9
+      },
+      "ordemNula": 0,
+      "cursosNomeados": [
+        "Córrego Baguaçu",
+        "Córrego Padre Claro",
+        "Córrego Pau-d'alho",
+        "Córrego da Cigarra",
+        "Córrego do Capitão Honorário",
+        "Córrego do Jacuzinho",
+        "Córrego do Matão",
+        "Ribeirão Bonito",
+        "Ribeirão Grande",
+        "Rio Aguapeí ou Feio"
+      ]
+    },
+    {
+      "camada": "rodovias",
+      "arquivo": "rodovias.js",
+      "bytes": 3446,
+      "fonte": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/dados/caracterizacao/gdsp_lito/Planimetria/rodovias.shp",
+      "layer": "rodovias",
+      "crsOrigem": 4326,
+      "mtimeFonte": "24/08/2007",
+      "feicoesLidas": 12,
+      "feicoes": 10,
+      "vertices": 78,
+      "atributos": [
+        "classe",
+        "pav",
+        "sigla"
+      ],
+      "km": 66.9,
+      "classes": {
+        "Rodovia": 6,
+        "Outras Estradas": 4
+      },
+      "pavimentacao": {
+        "Não Pavimentada": 2,
+        "Sem Informação": 4,
+        "Pavimentada": 4
+      },
+      "siglas": {
+        "(sem sigla)": 6,
+        "SP-419": 4
+      }
+    },
+    {
+      "camada": "limite_municipal",
+      "arquivo": "limite_municipal.js",
+      "bytes": 32197,
+      "fonte": "/home/mateus/CYAN/07_TEMP/06_DISSERTACAO-001/dados/AltoAlegre_aoi.shp",
+      "layer": "AltoAlegre_aoi",
+      "crsOrigem": 4674,
+      "mtimeFonte": "29/03/2026",
+      "feicoesLidas": 1,
+      "feicoes": 1,
+      "vertices": 1346,
+      "atributos": [],
+      "areaHaUtm": 31837.4258,
+      "perimetroKm": 97.182
+    }
+  ],
+  "puladas": []
+}

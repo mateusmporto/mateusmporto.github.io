@@ -1,67 +1,144 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
-        <meta name="mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <link rel="stylesheet" href="./resources/ol.css">
-        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
-        <link rel="stylesheet" href="./resources/qgis2web.css">
-        <style>
-        html, body {
-            background-color: #000000;
-        }
-        .ol-control > * {
-            background-color: #f8f8f8!important;
-            color: #444444!important;
-            border-radius: 0px;
-        }
-        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
-            color: #444444!important;
-        }
-        .search-layer-input-search {
-            background-color: #f8f8f8!important;
-        }
-        .ol-control > *:focus, .ol-control >*:hover {
-            background-color: rgba(248, 248, 248, 0.7)!important;
-        } 
-        .ol-control {
-            background-color: rgba(255,255,255,.4) !important;
-            padding: 2px !important;
-        } 
-        </style>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Objetivo D — Uso e ocupação do solo em Alto Alegre (SP): 1974, 2025 e a transição compatibilizada</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mapa interativo do uso e ocupação do solo em Alto Alegre (SP) em 1974 e 2025 e da transição compatibilizada entre os dois anos, com áreas em hectares medidas na grade de ~30 m.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR42mPUtnL6z0ABYGKgELDAGL4eZhiS7bXtDKsTSrBqbLx9njouGDVg1IDBYQDjgOdGADhkCW3/J18BAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="./vendor/ol-10.11.0/ol.css">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
 
-        <style>
-        html, body, #map {
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-        }
-        </style>
-        <title>Transição de Cultivos em Alto Alegre entre 1974 e 2025</title>
-    </head>
-    <body>
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
-            </div>
-        </div>
-        <script src="resources/qgis2web_expressions.js"></script>
-<script src="resources/proj4.js"></script>
-        <script>proj4.defs('EPSG:4326','+proj=longlat +datum=WGS84 +no_defs');</script>
-        <script src="./resources/functions.js"></script>
-        <script src="./resources/ol.js"></script>
-        <script src="./resources/ol-layerswitcher.js"></script>
-        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="resources/olms.js"></script>
-        <script src="./layers/layers.js" type="text/javascript"></script> 
-        <script src="./resources/Autolinker.min.js"></script>
-        <script src="./resources/qgis2web.js"></script>        
-    </body>
+<noscript>
+  <p class="aa-noscript">Este mapa exige JavaScript. Veja
+  <a href="./docs/conferencia_dados.md">docs/conferencia_dados.md</a> para as
+  tabelas de área.</p>
+</noscript>
+
+<div id="aa-banner-fatal" class="aa-banner aa-banner--fatal" role="alert" hidden></div>
+
+<div id="aa-banner-aviso" class="aa-banner aa-banner--aviso" role="status" hidden>
+  <span id="aa-banner-aviso-texto"></span>
+  <button type="button" id="aa-banner-aviso-fechar" class="aa-banner-fechar" aria-label="Dispensar aviso">&times;</button>
+</div>
+
+<div class="aa-app">
+
+  <div class="aa-mapa-area">
+    <div id="aa-mapa" class="aa-mapa" role="application" aria-label="Mapa"></div>
+
+    <div id="aa-cortina" class="aa-cortina" hidden>
+      <div class="aa-cortina-linha"></div>
+      <div id="aa-alca" class="aa-alca" title="Arraste para mover a cortina"></div>
+      <input type="range" id="aa-cortina-range" class="aa-cortina-range"
+             min="0" max="100" step="1" value="50"
+             aria-label="Posição da cortina de comparação entre 1974, à esquerda, e 2025, à direita">
+      <span class="aa-cortina-ano aa-cortina-ano--esq">1974</span>
+      <span class="aa-cortina-ano aa-cortina-ano--dir">2025</span>
+    </div>
+
+    <div id="aa-popup" class="aa-popup" hidden>
+      <button type="button" id="aa-popup-fechar" class="aa-popup-fechar" aria-label="Fechar">&times;</button>
+      <div id="aa-popup-conteudo" class="aa-popup-conteudo"></div>
+    </div>
+
+    <button type="button" id="aa-gaveta-botao" class="aa-gaveta-botao"
+            aria-controls="aa-painel" aria-expanded="false">Painel</button>
+  </div>
+
+  <aside id="aa-painel" class="aa-painel" aria-label="Controles do mapa">
+
+    <h1 class="aa-titulo">Uso e ocupação do solo — Alto Alegre (SP)</h1>
+
+    <section class="aa-bloco">
+      <h2 class="aa-bloco-titulo">Camada temática</h2>
+      <div class="aa-opcoes">
+        <label class="aa-opcao"><input type="radio" name="aa-camada" value="uso_1974" checked> <span>1974</span></label>
+        <label class="aa-opcao"><input type="radio" name="aa-camada" value="uso_2025"> <span>2025</span></label>
+        <label class="aa-opcao"><input type="radio" name="aa-camada" value="transicao_1974_2025"> <span>Transição compatibilizada 1974–2025</span></label>
+        <label class="aa-opcao"><input type="radio" name="aa-camada" value="comparar"> <span>Comparar 1974 × 2025</span></label>
+      </div>
+      <div class="aa-controle">
+        <label for="aa-opacidade">Opacidade</label>
+        <input type="range" id="aa-opacidade" min="20" max="100" step="5" value="80">
+        <output id="aa-opacidade-valor" for="aa-opacidade"></output>
+      </div>
+      <div id="aa-bloco-comparacao" class="aa-subbloco" hidden>
+        <p id="aa-nota-pegadas" class="aa-nota"></p>
+        <p class="aa-nota">Arraste a alça sobre o mapa para mover a cortina; com
+        o foco na cortina, as setas movem 1% e Home/End vão aos extremos.</p>
+      </div>
+    </section>
+
+    <section class="aa-bloco">
+      <h2 class="aa-bloco-titulo">Camadas de referência</h2>
+      <div class="aa-opcoes">
+        <label class="aa-opcao"><input type="checkbox" data-ref="drenagem"> <span>Drenagem</span></label>
+        <label class="aa-opcao"><input type="checkbox" data-ref="rodovias"> <span>Rodovias</span></label>
+        <label class="aa-opcao"><input type="checkbox" data-ref="limite_municipal"> <span>Limite municipal</span></label>
+      </div>
+    </section>
+
+    <section class="aa-bloco">
+      <h2 class="aa-bloco-titulo">Base cartográfica</h2>
+      <select id="aa-base" class="aa-select" aria-label="Base cartográfica">
+        <option value="ctm50" selected>Carta topográfica 1:50.000 — BDGEx (ctm50)</option>
+        <option value="ctm_multi">Carta topográfica multiescalas — BDGEx (sem reprojeção)</option>
+        <option value="rapideye">Imagem de satélite (RapidEye/BDGEx)</option>
+      </select>
+    </section>
+
+    <section class="aa-bloco">
+      <h2 class="aa-bloco-titulo">Legenda</h2>
+      <div id="aa-legenda" class="aa-legenda"></div>
+    </section>
+
+    <section class="aa-bloco aa-bloco--acoes">
+      <button type="button" id="aa-botao-sobre" class="aa-botao">Metodologia / Sobre</button>
+      <button type="button" id="aa-botao-enquadrar" class="aa-botao">Enquadrar a área</button>
+    </section>
+
+  </aside>
+
+</div>
+
+<div class="aa-barra">
+  <p class="aa-nota-resolucao">
+    <strong>Resolução espacial do dado: grade de ~30 m. Escala de referência
+    1:50.000.</strong> Geometrias vetorizadas a partir dessa grade — a
+    vetorização não acrescenta detalhe; apenas evita a borda esticada do pixel.
+    Não utilizar em escalas maiores que 1:50.000. Zoom máximo limitado a z16
+    (~2,2 m/pixel).
+  </p>
+  <div class="aa-barra-direita">
+    <div id="aa-escala" class="aa-escala"></div>
+    <div id="aa-atribuicao" class="aa-atribuicao"></div>
+  </div>
+</div>
+
+<div id="aa-modal" class="aa-modal" role="dialog" aria-modal="true"
+     aria-labelledby="aa-modal-titulo" hidden>
+  <div class="aa-modal-caixa">
+    <div class="aa-modal-topo">
+      <h2 id="aa-modal-titulo" class="aa-modal-titulo">Metodologia / Sobre</h2>
+      <button type="button" id="aa-modal-fechar" class="aa-modal-fechar" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="aa-modal-conteudo" class="aa-modal-conteudo"></div>
+  </div>
+</div>
+
+<script src="./vendor/ol-10.11.0/ol.js"></script>
+<script src="./dados/legenda.js"></script>
+<script src="./js/formato.js"></script>
+<script src="./js/dados.js"></script>
+<script src="./js/mapa.js"></script>
+<script src="./js/camadas.js"></script>
+<script src="./js/legenda.js"></script>
+<script src="./js/comparador.js"></script>
+<script src="./js/popup.js"></script>
+<script src="./js/sobre.js"></script>
+<script src="./js/app.js"></script>
+</body>
 </html>
