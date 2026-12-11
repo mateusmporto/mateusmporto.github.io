@@ -9,9 +9,6 @@
 
   var FRASE_METODO = "Áreas medidas no raster original (grade ~30 m), cálculo " +
     "geodésico WGS84.";
-  var FRASE_REGRA_TRANSICOES = "Matiz indica o processo; o tom, a classe de " +
-    "origem. As permanências usam o matiz da classe correspondente, " +
-    "dessaturado, para recuarem visualmente.";
   var CABECALHOS_COMPARAR = {
     uso_1974: "1974 (esquerda)",
     uso_2025: "2025 (direita)"
@@ -139,10 +136,6 @@
                                    cabecalho || camada.titulo));
 
     var grupos = camada.grupos;
-    if (grupos && grupos.length) {
-      bloco.appendChild(fmt.elemento("p", "aa-legenda-regra",
-                                     FRASE_REGRA_TRANSICOES));
-    }
 
     if (legenda._falhas[nome]) {
       bloco.appendChild(criarEstado(legenda._falhas[nome], nome, true));

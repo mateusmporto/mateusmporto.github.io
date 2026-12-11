@@ -9,7 +9,7 @@
   var ATRIBUICAO = "Base: Carta Topográfica — BDGEx / Exército Brasileiro " +
     "(base cartográfica IBGE). Drenagem: BHO 2017 / ANA. Rodovias: " +
     "Planimetria GDSP/SP. Limite municipal: IBGE. Dados temáticos: " +
-    "Objetivo A desta dissertação.";
+    "Adaptados de Porto (2027).";
 
   /* Duas extensões, com papéis diferentes (seção 7.1):
      - a de NAVEGAÇÃO limita o pan e é deliberadamente mais larga que o dado
